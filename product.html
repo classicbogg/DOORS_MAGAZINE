@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мир дверей — Дверь Модель 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <li>
+        <a href="cart.html">Корзина <span class="cart-badge" id="cartCount">0</span></a>
+      </li>
+      <a href="index.html" class="logo">Мир дверей</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="cart.html">Корзина</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Дверь Модель 1</h1>
+      <div class="product-detail">
+        <div class="product-gallery">
+          <div class="gallery-main">
+            <img id="currentImage" src="img/door1-crop1.png" alt="Дверь Модель 1" />
+          </div>
+          <div class="gallery-thumbs">
+            <img class="thumb active" src="img/door1-crop1.png" alt="Коричневая дверь" data-alt="Модель - Коричневая" data-src="img/door1-crop1.png" onclick="switchImage(event)" width="80" />
+            <img class="thumb" src="img/door1-crop2.png" alt="Белая дверь" data-alt="Модель - белая" data-src="img/door1-crop2.png" onclick="switchImage(event)" width="80" />
+            <img class="thumb" src="img/door1-crop3.png" alt="Чёрная дверь"data-alt="Модель - чёрная" data-src="img/door1-crop3.png" onclick="switchImage(event)" width="80" />
+          </div>
+        </div>
+        <div class="product-info">
+          <p>Данная модель изготовлена из высококачественного массива дерева и украшена современным минималистичным дизайном. Она обеспечивает отличную тепло- и шумоизоляцию, гармонично вписываясь в любой интерьер.</p>
+          <p class="price">Цена: 15000 ₽</p>
+         <button
+          type="button"
+          class="btn"
+          id="addToCartBtn"
+          data-id="door-001"
+          data-title="Дверь Модель 1"
+          data-price="15000"
+          data-image="img/door1-crop1.png">
+          Добавить в корзину
+        </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p> 2025 Мир дверей. Все права защищены.</p>
+    </div>
+  </footer>
+<script src="cart-badge.js" defer></script>
+  <!--  для работы галереи и корзины -->
+  <script>
+  
+    function switchImage(event) {
+      var newSrc = event.target.getAttribute('data-src');
+      var newAlt = event.target.getAttribute('data-alt');
+      var current = document.getElementById('currentImage');
+      if (current && newSrc) {
+        current.setAttribute('src', newSrc);
+         if (newAlt) current.setAttribute('alt', newAlt);
+      }
+      var thumbs = document.querySelectorAll('.gallery-thumbs .thumb');
+      thumbs.forEach(function(t) {
+        t.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function getCart() {
+  return JSON.parse(localStorage.getItem('cart') || '[]');
+}
+
+function setCart(cart) {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function updateCartBadge() {
+  var cart = getCart();
+  var total = cart.reduce(function(sum, item){ return sum + item.qty; }, 0);
+  var badge = document.getElementById('cartCount');
+  if (badge) badge.textContent = total;
+}
+
+var btn = document.getElementById('addToCartBtn');
+if (btn) {
+  btn.addEventListener('click', function(){
+    var item = {
+      id: btn.dataset.id,
+      title: btn.dataset.title,
+      price: Number(btn.dataset.price),
+      image: btn.dataset.image,
+      qty: 1
+    };
+
+    var cart = getCart();
+    var found = cart.find(function(x){ return x.id === item.id; });
+
+    if (found) {
+      found.qty += 1;
+    } else {
+      cart.push(item);
+    }
+
+    setCart(cart);
+    updateCartBadge();
+  });
+}
+
+updateCartBadge();
+
+  </script>
+</body>
+</html>
